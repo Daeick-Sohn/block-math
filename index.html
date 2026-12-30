@@ -145,7 +145,7 @@ h+=`<h2 style="margin-top:32px">탑마다 어디까지 왔나</h2><div class="st
 $('#dad').innerHTML=h;CL?.panel?.($('#dad'))};
 
 /* 화면 바꾸기 */
-let view=PAR?'parent':'study';const VS=PAR?['parent','summary','plan']:['study','summary','plan','parent'];if(PAR){document.querySelector('[data-v=study]').remove();$('#v-study').hidden=true;$('#nav').prepend(document.querySelector('[data-v=parent]'))}
+let view=PAR?'parent':'study';const VS=PAR?['parent','summary','plan']:CL?['study','summary','plan']:['study','summary','plan','parent'];if(CL&&!PAR){document.querySelector('[data-v=parent]').remove();$('#v-parent').hidden=true}/* 설치판의 아빠 확인은 parent.html에만 있다 */if(PAR){document.querySelector('[data-v=study]').remove();$('#v-study').hidden=true;$('#nav').prepend(document.querySelector('[data-v=parent]'))}
 const draw=()=>{VS.forEach(v=>$('#v-'+v).hidden=v!=view);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v==view));if(view=='study'){home();CL?.panel?.($('#link'))}if(view=='parent')dad()};
 const open=c=>{D.style.setProperty('--c',c);D.hidden=false;$('main').hidden=$('#nav').hidden=true;scrollTo(0,0)};
 const close=()=>{stopMic();clearInterval(clk);D.hidden=true;$('main').hidden=$('#nav').hidden=false;draw();scrollTo(0,0)};
